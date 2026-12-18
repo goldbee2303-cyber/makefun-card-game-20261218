@@ -127,6 +127,103 @@
     background:radial-gradient(ellipse at 50% 46%, transparent 55%, rgba(10,4,30,.5) 100%); }
   #hurtFlash { position:fixed; inset:0; z-index:6; pointer-events:none; opacity:0;
     background:radial-gradient(ellipse at center, transparent 45%, rgba(255,30,50,.55) 100%); transition:opacity .45s; }
+  /* ---------- polish pass: hp bars, portraits, banner, fx ---------- */
+  .heroMid { min-width:196px; }
+  .hpTrack { height:9px; margin-top:5px; border-radius:6px; overflow:hidden;
+    background:rgba(8,4,24,.75); border:1px solid rgba(255,215,140,.5);
+    box-shadow:inset 0 1px 3px rgba(0,0,0,.8); }
+  .hpFill { height:100%; width:100%; border-radius:6px; transition:width .55s ease;
+    background:linear-gradient(90deg,#2e9d6e,#8dffb0 70%,#d8ffd8);
+    box-shadow:0 0 9px rgba(120,255,160,.75); }
+  #enemyHpFill { background:linear-gradient(90deg,#a8122e,#ff5d7a 70%,#ffb8c8);
+    box-shadow:0 0 9px rgba(255,90,120,.8); }
+  #enemyHpFill.low { background:linear-gradient(90deg,#c96a12,#ffb340 70%,#ffe9a8); }
+  .hpFill.low { background:linear-gradient(90deg,#c96a12,#ffb340 70%,#ffe9a8);
+    box-shadow:0 0 9px rgba(255,180,60,.8); }
+  .hpFill.crit { background:linear-gradient(90deg,#a8122e,#ff4d6d 70%,#ffb8c8);
+    box-shadow:0 0 11px rgba(255,60,90,.95); animation:hpCrit .55s infinite alternate; }
+  @keyframes hpCrit { from{filter:brightness(.85);} to{filter:brightness(1.35);} }
+  .portraitFace { font-size:34px; filter:drop-shadow(0 2px 3px rgba(0,0,0,.6)); }
+  .portraitCrown { position:absolute; top:-17px; right:-9px; font-size:24px;
+    filter:drop-shadow(0 2px 4px rgba(0,0,0,.7)); transform:rotate(14deg); }
+  .heroBar.hitShake { animation:hitShake .42s ease; }
+  @keyframes hitShake {
+    0%,100%{ } 18%{ margin-left:-7px; } 38%{ margin-left:6px; }
+    58%{ margin-left:-4px; } 78%{ margin-left:3px; } }
+  #enemyBar.hitShake { animation:hitShakeC .42s ease; }
+  @keyframes hitShakeC {
+    0%,100%{ transform:translateX(-50%); }
+    18%{ transform:translateX(calc(-50% - 7px)); } 38%{ transform:translateX(calc(-50% + 6px)); }
+    58%{ transform:translateX(calc(-50% - 4px)); } 78%{ transform:translateX(calc(-50% + 3px)); } }
+  .cryOn { animation:cryGlow 1.7s infinite alternate; }
+  @keyframes cryGlow { from{text-shadow:0 0 5px #54d8ff;} to{text-shadow:0 0 14px #aee6ff,0 0 22px #54d8ff;} }
+  #endTurn.pulse { animation:endPulse .85s infinite alternate; }
+  @keyframes endPulse {
+    from{ box-shadow:0 8px 22px rgba(0,0,0,.55), 0 0 16px rgba(255,180,60,.55), inset 0 1px 0 #fff; }
+    to{ box-shadow:0 8px 22px rgba(0,0,0,.55), 0 0 42px rgba(255,190,70,1), inset 0 1px 0 #fff;
+        transform:scale(1.045); } }
+  #banner { top:21%; }
+  .bannerRibbon { display:inline-block; position:relative; padding:12px 64px;
+    background:linear-gradient(180deg, rgba(74,44,140,.92), rgba(30,16,72,.94));
+    border-top:3px solid #ffd76e; border-bottom:3px solid #ffd76e;
+    box-shadow:0 14px 44px rgba(0,0,0,.65), 0 0 34px rgba(255,180,60,.4); }
+  .bannerRibbon::before, .bannerRibbon::after { content:''; position:absolute; top:50%;
+    width:0; height:0; border-top:17px solid transparent; border-bottom:17px solid transparent; }
+  .bannerRibbon::before { left:-26px; border-right:26px solid rgba(52,30,104,.94);
+    transform:translateY(-50%); }
+  .bannerRibbon::after { right:-26px; border-left:26px solid rgba(52,30,104,.94);
+    transform:translateY(-50%); }
+  #banner.enemy .bannerRibbon { color:#ffb8c8; border-color:#ff8fa5;
+    box-shadow:0 14px 44px rgba(0,0,0,.65), 0 0 34px rgba(255,80,110,.45); }
+  #banner.show { animation:bannerIn .38s cubic-bezier(.2,1.6,.4,1); }
+  @keyframes bannerIn { from{ transform:translate(-50%,-50%) scale(.55); }
+    to{ transform:translate(-50%,-50%) scale(1); } }
+  .lgRow { display:block; padding:2.5px 0 2.5px 2px; border-left:3px solid rgba(255,215,140,.35);
+    margin:3px 0; padding-left:7px; }
+  .lgRow i { font-style:normal; margin-right:6px; }
+  .lgHit { border-color:#ff5d6d; } .lgHit i { color:#ff8fa5; }
+  .lgHeal { border-color:#8dffb0; } .lgHeal i { color:#8dffb0; }
+  .lgPlay { border-color:#ffd76e; } .lgPlay i { color:#ffd76e; }
+  .lgDraw { border-color:#54d8ff; } .lgDraw i { color:#aee6ff; }
+  #logo { background:linear-gradient(100deg,#b35c00 0%,#ff9d2e 22%,#ffd76e 42%,
+      #fffbe8 50%,#ffd76e 58%,#ff9d2e 78%,#b35c00 100%);
+    background-size:220% 100%; -webkit-background-clip:text; background-clip:text;
+    animation:logoShine 3.6s ease-in-out infinite; }
+  @keyframes logoShine { 0%,100%{ background-position:115% 0; } 50%{ background-position:-15% 0; } }
+  .floatCard { position:absolute; width:104px; height:146px; border-radius:13px;
+    display:flex; align-items:center; justify-content:center; font-size:56px;
+    border:3px solid rgba(255,215,130,.9);
+    box-shadow:0 18px 44px rgba(0,0,0,.6), 0 0 26px rgba(255,190,90,.35);
+    animation:floatCard 4.6s ease-in-out infinite; pointer-events:none; }
+  .fc1 { left:7%; top:17%; transform:rotate(-13deg);
+    background:linear-gradient(160deg,#7a3fd1,#341463); }
+  .fc2 { right:7%; top:15%; transform:rotate(12deg); animation-delay:-1.4s;
+    background:linear-gradient(160deg,#f2762e,#8f2a08); }
+  .fc3 { left:11%; bottom:13%; transform:rotate(9deg); animation-delay:-2.6s;
+    background:linear-gradient(160deg,#2e6ed9,#14295e); }
+  .fc4 { right:11%; bottom:15%; transform:rotate(-10deg); animation-delay:-.7s;
+    background:linear-gradient(160deg,#c9a227,#6e4d08); }
+  @keyframes floatCard { 0%,100%{ margin-top:0; } 50%{ margin-top:-19px; } }
+  #endCrown { font-size:96px; line-height:1; margin-bottom:2px;
+    filter:drop-shadow(0 0 30px rgba(255,200,80,.9)) drop-shadow(0 10px 22px rgba(0,0,0,.7));
+    animation:crownBob 2.4s ease-in-out infinite; }
+  @keyframes crownBob { 0%,100%{ transform:translateY(0) rotate(-3deg); }
+    50%{ transform:translateY(-13px) rotate(3deg); } }
+  #endScreen.defeat { background:radial-gradient(ellipse at 50% 42%, rgba(10,8,34,.42), rgba(3,2,14,.88) 80%); }
+  #endScreen.defeat #endCrown { filter:grayscale(.55) drop-shadow(0 10px 22px rgba(0,0,0,.8)); }
+  .statBox { border:1px solid rgba(255,215,140,.65);
+    background:linear-gradient(165deg, rgba(62,40,120,.88), rgba(18,11,44,.92));
+    box-shadow:0 10px 28px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.22); }
+  .statBox .v { text-shadow:0 0 16px rgba(255,190,80,.65); }
+  .confetti { position:fixed; top:-24px; width:10px; height:16px; z-index:60;
+    pointer-events:none; border-radius:2px; opacity:0;
+    animation:confettiFall linear forwards; }
+  @keyframes confettiFall {
+    0%{ opacity:1; transform:translateY(0) rotate(0deg); }
+    85%{ opacity:1; }
+    100%{ opacity:0; transform:translateY(106vh) rotate(720deg); } }
+  body.darkened #gl { filter:brightness(.45) saturate(.6); transition:filter .8s; }
+  #gl { transition:filter .8s; }
 </style>
 </head>
 <body>
@@ -135,20 +232,22 @@
 <div id="hurtFlash"></div>
 
 <div class="hud glass heroBar" id="enemyBar">
-  <div class="portrait" id="enemyPortrait">👑</div>
-  <div>
+  <div class="portrait" id="enemyPortrait"><span class="portraitFace">👸</span><span class="portraitCrown">👑</span></div>
+  <div class="heroMid">
     <div class="heroName">QUEEN SERAPHINE</div>
     <div class="heroSub">Storm Sovereign · AI</div>
+    <div class="hpTrack"><div class="hpFill" id="enemyHpFill"></div></div>
   </div>
   <div class="deckInfo"><span id="enemyHandCount">Hand 4</span><br><span id="enemyDeckCount">Deck 20</span></div>
   <div class="hpBadge"><span class="heart">♥</span><span id="enemyHp">30</span></div>
 </div>
 
 <div class="hud glass heroBar" id="playerBar">
-  <div class="portrait" id="playerPortrait">⚔️</div>
-  <div>
+  <div class="portrait" id="playerPortrait"><span class="portraitFace">🛡️</span><span class="portraitCrown">⚔️</span></div>
+  <div class="heroMid">
     <div class="heroName">YOU · SKYWARDEN</div>
     <div class="heroSub">Champion of the Isles</div>
+    <div class="hpTrack"><div class="hpFill" id="playerHpFill"></div></div>
   </div>
   <div class="deckInfo"><span id="playerHandCount">Hand 4</span><br><span id="playerDeckCount">Deck 20</span></div>
   <div class="hpBadge"><span class="heart">♥</span><span id="playerHp">30</span></div>
@@ -168,6 +267,10 @@
 <div class="hud glass" id="turnInfo">TURN 1</div>
 
 <div class="overlay" id="titleScreen">
+  <div class="floatCard fc1">🐉</div>
+  <div class="floatCard fc2">🦅</div>
+  <div class="floatCard fc3">🐺</div>
+  <div class="floatCard fc4">⚡</div>
   <div id="logo">AETHERFALL</div>
   <div id="tagline">Duel of the Sky Isles</div>
   <div id="logoSub">Command sky-beasts. Shatter the Storm Sovereign's crown.</div>
@@ -189,6 +292,7 @@
 </div>
 
 <div class="overlay hidden" id="endScreen">
+  <div id="endCrown">🏆</div>
   <div class="endTitle" id="winTitle">VICTORY!</div>
   <div class="endTitle hidden" id="loseTitle">DEFEAT</div>
   <div class="endSub" id="endSub">The Storm Sovereign's crown shatters over the isles.</div>
@@ -202,6 +306,7 @@
 </div>
 
 <script src="vendor/three.min.js"></script>
+<script src="src/art.js"></script>
 <script src="src/game.js"></script>
 </body>
 </html>
